@@ -42,50 +42,12 @@ the PDFs are still 2 pages.
 
 ## Local build
 
-WeasyPrint needs Pango >= 1.44 (it loads glib/gobject/pango at runtime):
-
-```sh
-brew install pango                                   # macOS
-sudo apt install libpango-1.0-0 libpangoft2-1.0-0    # Debian/Ubuntu
 ```
-
-The Python version is pinned in `.python-version` (read by pyenv and by CI):
-
-```sh
-pyenv install --skip-existing        # installs the version from .python-version
-python -m venv .venv                 # pyenv shim resolves to the pinned version
-source .venv/bin/activate
-pip install -r requirements.txt
-
 python build.py                      # html + pdf
 python build.py --no-pdf             # html only, faster
 python -m http.server -d dist 8000   # http://localhost:8000
 ```
 
-To change the version, edit `.python-version` (or `pyenv local 3.13`) and recreate `.venv`.
-If `python -V` inside the repo does not match `.python-version`, pyenv is not
-initialised in your shell (`eval "$(pyenv init -)"` in `~/.zshrc`).
-
-### Troubleshooting
-
-`OSError: cannot load library 'libgobject-2.0-0'` means Pango/GLib is missing or
-not on the loader path. Install it as above; if it is installed but still not found:
-
-```sh
-export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib:$DYLD_FALLBACK_LIBRARY_PATH"
-```
-
-## Output
-
-- `dist/index.html`, `dist/pt/index.html`
-- `dist/ThaynaraMendes_CV_en.pdf`, `dist/ThaynaraMendes_CV_pt.pdf`
-- `dist/ThaynaraMendes_CV.pdf`: copy of the EN PDF, keeps the old URL working
-
-## Deploy
-
-GitHub Pages with **Settings → Pages → Source: GitHub Actions**. The workflow in
-`.github/workflows/pages.yml` runs on push to `main` (deploy), on pull requests
-(build only) and manually via *Run workflow*.
 
 ## License
 
