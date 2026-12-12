@@ -2,8 +2,8 @@
 
 Thaynara Mendes' CV as code: one YAML file rendered into a bilingual static site and A4 PDFs.
 
-**Live:** [thaycafe.github.io/cv](https://thaycafe.github.io/cv/) (EN) · [/cv/pt/](https://thaycafe.github.io/cv/pt/) (PT-BR)
-· PDF [EN](https://thaycafe.github.io/cv/ThaynaraMendes_CV_en.pdf) / [PT](https://thaycafe.github.io/cv/ThaynaraMendes_CV_pt.pdf)
+**Live:** [thaycafe.com](https://thaycafe.com/) (EN) · [/pt/](https://thaycafe.com/pt/) (PT-BR)
+· PDF [EN](https://thaycafe.com/ThaynaraMendes_CV_en.pdf) / [PT](https://thaycafe.com/ThaynaraMendes_CV_pt.pdf)
 
 ![preview](docs/preview.png)
 
