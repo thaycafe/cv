@@ -1,0 +1,178 @@
+# Single source of truth for the CV.
+# Any text field can be a plain string (same in every language)
+# or a map {en: ..., pt: ...}. Dates are YYYY-MM; omit `end` for current roles.
+
+name: Thaynara Mendes
+headline:
+  en: Platform Engineer · DevOps
+  pt: Platform Engineer · DevOps
+location:
+  en: Lisbon, Portugal
+  pt: Lisboa, Portugal
+email: thaynaramendss@gmail.com
+site_url: https://thaycafe.github.io/cv/
+source_url: https://github.com/thaycafe/cv
+links:
+  - { label: github, url: "https://github.com/thaycafe" }
+  - { label: linkedin, url: "https://www.linkedin.com/in/thaynaramendss/" }
+
+summary:
+  en: >-
+    Platform/DevOps engineer with 6+ years working on Linux infrastructure,
+    building AWS platforms with Terraform, CI/CD and observability at their
+    core. Former
+    consultant and instructor: I created the Elastic Stack Specialist and
+    DevOps Practices courses at 4Linux. I love all things DevOps and IaC, and
+    specialty coffee. Currently tinkering with how LLMs work in my homelab.
+  pt: >-
+    Platform/DevOps Engineer com mais de 6 anos trabalhando com
+    infraestrutura Linux, construindo plataformas na AWS com Terraform, tendo
+    CI/CD e observabilidade como base. Fui consultora e instrutora: criei os cursos Elastic Stack
+    Specialist e Práticas DevOps na 4Linux. Gosto de tudo relacionado a
+    DevOps, IaC, e de café especial. Atualmente brincando de entender como
+    LLMs funcionam no meu homelab.
+
+skills:
+  - group: { en: Cloud & IaC, pt: Cloud & IaC }
+    items: [AWS, Terraform, Ansible, AWX]
+  - group: { en: Containers, pt: Containers }
+    items: [Docker, Kubernetes]
+  - group: CI/CD
+    items: [Jenkins, GitLab CI, Bitbucket Pipelines, GitHub, Git]
+  - group: { en: Observability, pt: Observabilidade }
+    items: [Prometheus, Grafana, Loki, Elasticsearch, Logstash, Kibana, OpenSearch, Graylog]
+  - group: { en: Languages, pt: Linguagens }
+    items: [Go, Python, Shell script]
+  - group: { en: Systems, pt: Sistemas }
+    items: [Linux]
+
+experience:
+  - company: Feedzai
+    roles:
+      - title: Platform Engineer
+        start: 2026-11
+        highlights:
+          - en: Part of the team that builds and runs the company-wide CI platform
+            pt: Faço parte do time que cria e gerencia a plataforma de CI de toda a empresa
+          - en: Tooling and automation in Shell script and Go
+            pt: Ferramentas e automação em Shell script e Go
+    stack: [Jenkins, GitLab, Kubernetes, Go, Shell]
+
+  - company: Critical TechWorks
+    roles:
+      - title: DevOps Engineer
+        start: 2024-02
+        end: 2026-10
+        highlights:
+          - en: Manage AWS infrastructure with Terraform
+            pt: Gestão da infraestrutura AWS com Terraform
+          - en: Tooling and automation in Python and Shell script
+            pt: Desenvolvimento de ferramentas e automações em Python e Shell script
+          - en: Security management
+            pt: Gestão de segurança
+    stack: [Linux, AWS, Terraform, Docker, CI/CD, Scrum]
+
+  - company: Beegol
+    roles:
+      - title: { en: DevOps Consultant, pt: Consultora DevOps }
+        start: 2023-06
+        end: 2024-03
+        highlights:
+          - en: Architecture consulting and development of artifacts on AWS
+            pt: Consultoria de arquitetura e desenvolvimento de artefatos na AWS
+          - en: Infrastructure management and cost analysis
+            pt: Gestão de infraestrutura e análise de custos
+    stack: [Linux, AWS, GitHub, CI/CD, Docker]
+
+  - company: Certi
+    roles:
+      - title: DevOps Engineer
+        start: 2022-09
+        end: 2024-01
+        highlights:
+          - en: Owned the DevOps processes for the applications of the BIM project (Certi with Petrobras)
+            pt: Responsável pelos processos DevOps das aplicações do projeto BIM (Certi com a Petrobras)
+          - en: CI/CD pipelines on Bitbucket, including unit tests
+            pt: Pipelines de CI/CD no Bitbucket, incluindo testes unitários
+          - en: Build, management and deployment of application images on AWS, plus monitoring
+            pt: Build, gestão e deploy das imagens das aplicações na AWS, além do monitoramento
+    stack: [Linux, AWS, Bitbucket, CI/CD, Docker, Kubernetes, Scrum]
+
+  - company: 4Linux
+    roles:
+      - title: { en: DevOps Analyst · Consultant & Instructor, pt: Analista DevOps · Consultora e Instrutora }
+        start: 2020-09
+        end: 2022-09
+        highlights:
+          - en: Configuration management with Ansible and AWX
+            pt: Gerência de configuração com Ansible e AWX
+          - en: Monitoring projects with Prometheus and Grafana
+            pt: Projetos de monitoramento com Prometheus e Grafana
+          - en: Log management projects with the ELK and ELG stacks (Elastic Stack, Graylog)
+            pt: Projetos de gestão de logs com as stacks ELK e ELG (Elastic Stack, Graylog)
+          - en: Consulting projects on Kubernetes
+            pt: Projetos de consultoria com Kubernetes
+          - en: Created and taught the Elastic Stack Specialist and Agile Infrastructure & DevOps Practices courses
+            pt: Criei e ministrei os cursos Elastic Stack Specialist e Infraestrutura Ágil com Práticas DevOps
+    stack: [Linux, Ansible, AWX, Prometheus, Grafana, Elastic Stack, Graylog, Kubernetes]
+
+  - company: Configr
+    roles:
+      - title: { en: Python Developer, pt: Desenvolvedora Python }
+        start: 2020-01
+        end: 2020-09
+        highlights:
+          - en: Backend development in Python
+            pt: Desenvolvimento backend em Python
+      - title: { en: Technical Support, pt: Suporte Técnico }
+        start: 2019-08
+        end: 2020-01
+        highlights:
+          - en: Support tickets for the migration team
+            pt: Atendimento de chamados do time de migração
+          - en: Website configuration on Linux servers
+            pt: Configuração de sites em servidores Linux
+
+projects:
+  - name: Homelab as code
+    description:
+      en: >-
+        Five-node self-hosted lab (Raspberry Pi 5, Jetson Nano, mini PC, laptop)
+        managed with Ansible and Docker Compose from a Git repo. Metrics, logs and
+        uptime with Prometheus, Grafana, Loki, Alloy and Gatus; local LLM inference
+        (Ollama, llama.cpp) behind Open WebUI; encrypted nightly restic backups to an
+        append-only server; public apps exposed only through Cloudflare Tunnel + Access.
+      pt: >-
+        Laboratório self-hosted com cinco nós (Raspberry Pi 5, Jetson Nano, mini PC,
+        notebook) gerido com Ansible e Docker Compose a partir de um repositório Git.
+        Métricas, logs e uptime com Prometheus, Grafana, Loki, Alloy e Gatus; LLMs
+        locais (Ollama, llama.cpp) com Open WebUI; backups noturnos criptografados com
+        restic num servidor append-only; apps públicos expostos só via Cloudflare
+        Tunnel + Access.
+    stack: [Ansible, Docker Compose, Prometheus, Grafana, Loki, restic, Forgejo]
+
+  - name: OpenSearch lab · Campus Party
+    url: https://github.com/thaycafe/opensearch_lab_CPGO
+    description:
+      en: Talk and hands-on lab on OpenSearch at Campus Party.
+      pt: Palestra e laboratório prático sobre OpenSearch na Campus Party.
+    stack: [OpenSearch, Docker]
+
+certifications:
+  - { name: AWS Certified Solutions Architect – Associate, year: 2026 }
+  - { name: HashiCorp Certified Terraform Associate, year: 2024 }
+  - { name: LPIC-1 Linux Administrator, year: 2021 }
+
+education:
+  - degree: { en: B.Sc. Computer Science, pt: Bacharelado em Ciência da Computação }
+    school: UniCEUB
+    start: 2016
+    end: 2019
+
+languages:
+  - { name: { en: Portuguese, pt: Português }, level: { en: Native, pt: Nativo } }
+  - { name: { en: English, pt: Inglês }, level: B2 }
+
+other:
+  - en: Python programming tutor at university
+    pt: Monitora de programação em Python na faculdade

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.name }} · {{ cv.headline }}</title>
+  <meta name="description" content="{{ cv.name }}: {{ cv.headline }}, {{ cv.location }}.">
+  <meta name="author" content="{{ cv.name }}">
+  {% if cv.site_url %}
+  <link rel="canonical" href="{{ cv.site_url }}{{ langs[lang] }}">
+  {% for l, path in langs.items() %}
+  <link rel="alternate" hreflang="{{ l }}" href="{{ cv.site_url }}{{ path }}">
+  {% endfor %}
+  <meta property="og:title" content="{{ cv.name }} · {{ cv.headline }}">
+  <meta property="og:url" content="{{ cv.site_url }}{{ langs[lang] }}">
+  <meta property="og:type" content="profile">
+  {% endif %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23161311'/><text x='2' y='12' font-family='monospace' font-size='11' fill='%23b489d2'>&gt;_</text></svg>">
+  <link rel="stylesheet" href="{{ prefix }}static/style.css">
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <nav class="toolbar" aria-label="language and download">
+      <span class="prompt">~/cv <b>$</b> whoami</span>
+      <span class="actions">
+        {% for l, path in langs.items() %}
+        <a href="{{ prefix }}{{ path }}" hreflang="{{ l }}"{% if l == lang %} aria-current="page"{% endif %}>{{ l }}</a>
+        {% endfor %}
+        <button type="button" class="theme" id="theme" aria-label="{{ ui.theme }}" aria-pressed="false" data-dark="☾ {{ ui.dark }}" data-light="☀ {{ ui.light }}" hidden>☾ {{ ui.dark }}</button>
+        <a class="pdf" href="{{ prefix }}{{ pdf }}" download>↓ {{ ui.download }}</a>
+      </span>
+    </nav>
+    <h1>{{ cv.name }}</h1>
+    <p class="headline">{{ cv.headline }}</p>
+    <ul class="contact">
+      <li data-k="loc">{{ cv.location }}</li>
+      <li data-k="mail"><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></li>
+      {% for link in cv.links %}
+      <li data-k="{{ 'gh' if 'github.com' in link.url else 'in' if 'linkedin.com' in link.url else 'web' }}"><a href="{{ link.url }}">{{ link.url | replace('https://', '') | replace('www.', '') | trim('/') }}</a></li>
+      {% endfor %}
+      {% if cv.site_url %}
+      <li class="print-only" data-k="web"><a href="{{ cv.site_url }}{{ langs[lang] }}">{{ cv.site_url | replace('https://', '') }}{{ langs[lang] }}</a></li>
+      {% endif %}
+    </ul>
+  </header>
+
+  <section>
+    <h2>{{ ui.summary }}</h2>
+    <p class="summary">{{ cv.summary }}</p>
+  </section>
+
+  <section>
+    <h2>{{ ui.skills }}</h2>
+    <dl class="skills">
+      {% for s in cv.skills %}
+      <dt>{{ s.group }}</dt>
+      <dd>{% for item in s["items"] %}<span class="tag">{{ item }}</span>{% endfor %}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <section>
+    <h2>{{ ui.experience }}</h2>
+    {% for job in cv.experience %}
+    <article class="job">
+      <h3>{{ job.company }}</h3>
+      {% for role in job.roles %}
+      <div class="role">
+        <p class="role-head">
+          <span class="title">{{ role.title }}</span>
+          <time>{{ fmt(role.start) }} – {{ fmt(role.get('end')) }}</time>
+        </p>
+        <ul class="highlights">
+          {% for h in role.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      {% if job.stack %}
+      <p class="stack">{% for t in job.stack %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>{{ ui.projects }}</h2>
+    {% for p in cv.projects %}
+    <article class="job project">
+      <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+      <p>{{ p.description }}</p>
+      {% if p.stack %}
+      <p class="stack">{% for t in p.stack %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>{{ ui.certifications }}</h2>
+      <ul class="plain dated">
+        {% for c in cv.certifications %}
+        <li><time>{{ c.year }}</time> <span>{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h2>{{ ui.education }}</h2>
+      <ul class="plain dated">
+        {% for e in cv.education %}
+        <li><time>{{ e.start }}–{{ e.end }}</time> <span>{{ e.degree }}, {{ e.school }}</span></li>
+        {% endfor %}
+      </ul>
+      <h2>{{ ui.languages }}</h2>
+      <ul class="plain">
+        {% for l in cv.languages %}
+        <li>{{ l.name }} <span class="muted">· {{ l.level }}</span></li>
+        {% endfor %}
+      </ul>
+      {% if cv.other %}
+      <h2>{{ ui.other }}</h2>
+      <ul class="plain">
+        {% for o in cv.other %}<li>{{ o }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+  </div>
+
+  <footer>
+    <span># {{ ui.source }} · {{ ui.updated }} {{ updated }}</span>
+    {% if cv.source_url %}<a href="{{ cv.source_url }}">source</a>{% endif %}
+  </footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme");
+  function render() {
+    var dark = root.dataset.theme === "dark";
+    btn.textContent = dark ? btn.dataset.light : btn.dataset.dark;
+    btn.setAttribute("aria-pressed", dark);
+  }
+  btn.addEventListener("click", function () {
+    var dark = root.dataset.theme !== "dark";
+    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    render();
+  });
+  btn.hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
